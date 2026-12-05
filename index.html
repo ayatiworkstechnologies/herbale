@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kofeze Herbal Lozenges — Quick relief from sore throat</title>
+<meta name="description" content="Herbale Kofeze orange herbal lozenges. Ayurvedic relief for cough, bad breath and throat irritation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/hero-orange.jpg">
+<link rel="preload" as="image" href="assets/strip-front.png">
+<link rel="preload" as="image" href="assets/bottle-body.png">
+</head>
+<body>
+
+<!-- Reusable lozenge face -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lzFace" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FFB24A"/>
+      <stop offset=".45" stop-color="#FF8C0F"/>
+      <stop offset="1" stop-color="#EE6A00"/>
+    </radialGradient>
+    <radialGradient id="lzShine" cx="30%" cy="22%" r="40%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="lozenge" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="99" fill="#E86400"/>
+      <circle cx="100" cy="100" r="94" fill="url(#lzFace)"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#F07400" stroke-opacity=".55" stroke-width="3"/>
+      <g fill="#F27200" transform="translate(100 100) scale(.62) translate(-161 -145)">
+        <!-- Herbale mark, embossed -->
+        <g transform="translate(2 2)" fill="#D85E00" opacity=".55">
+          <rect x="90" y="95" width="112" height="30"/>
+          <rect x="90" y="125" width="32" height="18"/>
+          <rect x="122" y="140" width="58" height="22"/>
+          <rect x="90" y="162" width="62" height="33"/>
+          <rect x="152" y="162" width="28" height="33"/>
+          <path d="M184 195V150h22a26 26 0 0 1 26 26v19z"/>
+        </g>
+        <rect x="90" y="95" width="112" height="30"/>
+        <rect x="90" y="125" width="32" height="18"/>
+        <rect x="122" y="140" width="58" height="22"/>
+        <rect x="90" y="162" width="62" height="33"/>
+        <rect x="152" y="162" width="28" height="33"/>
+        <path d="M184 195V150h22a26 26 0 0 1 26 26v19z"/>
+      </g>
+      <circle cx="100" cy="100" r="94" fill="url(#lzShine)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Kofeze home">
+    <span class="brand-herbale">herbale<sup>®</sup></span>
+    <span class="brand-kofeze">Kofeze</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#s1">Relief</a><a href="#s2">The strip</a><a href="#s3">Ingredients</a><a href="#s4">The jar</a>
+  </nav>
+  <a class="btn btn-sm" href="#s4">Get Kofeze</a>
+</header>
+
+<ol class="progress" aria-hidden="true">
+  <li data-i="0"><span>01</span></li>
+  <li data-i="1"><span>02</span></li>
+  <li data-i="2"><span>03</span></li>
+  <li data-i="3"><span>04</span></li>
+</ol>
+
+<!-- Fixed 3D stage: the actors that travel through the story -->
+<!-- REALISM: studio light, floor, grain -->
+<div class="atmos" aria-hidden="true">
+  <div class="atmos-key"></div>
+  <div class="atmos-floor"></div>
+  <div class="atmos-vignette"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="stage" aria-hidden="true">
+  <svg class="trails" id="trails">
+    <defs>
+      <mask id="m0" maskUnits="userSpaceOnUse"><path class="tm" id="tm0"/></mask>
+      <mask id="m1" maskUnits="userSpaceOnUse"><path class="tm" id="tm1"/></mask>
+      <mask id="m2" maskUnits="userSpaceOnUse"><path class="tm" id="tm2"/></mask>
+    </defs>
+    <path class="trail" id="tr0" mask="url(#m0)"/>
+    <path class="trail" id="tr1" mask="url(#m1)"/>
+    <path class="trail" id="tr2" mask="url(#m2)"/>
+  </svg>
+
+  <div class="actor" id="strip">
+    <div class="contact contact-strip"></div>
+    <div class="strip-tilt">
+      <div class="strip3d">
+        <img class="face front" src="assets/strip-front.png" alt="">
+        <img class="face back" src="assets/strip-back.png" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="actor" id="bottle">
+    <div class="contact contact-jar"></div>
+    <div class="b-persp"><div class="b-inner">
+      <img class="b-body" src="assets/bottle-body.png" alt="">
+    </div></div>
+  </div>
+
+  <div class="actor" id="lid">
+    <div class="b-persp"><div class="b-inner">
+      <img class="b-lid" src="assets/lid.png" alt="">
+    </div></div>
+  </div>
+
+  <div class="floaters" id="floaters"></div>
+
+  <div class="actor" id="coin">
+    <div class="coin-spin"><div class="coin-idle"><div class="coin3d" id="coin3d"></div></div></div>
+  </div>
+
+</div>
+
+<main id="top">
+  <!-- 01 HERO -->
+  <section class="sec s1" id="s1" data-h="1.5">
+    <div class="sticky">
+      <!-- full-bleed photo that shrinks into a centred card; the lozenge breaks out of it -->
+      <div class="hero-card" aria-hidden="true">
+        <div class="hc-img"></div>
+        <div class="hc-burst"></div>
+        <div class="hc-shade"></div>
+        <p class="hc-title">Quick relief<br>from sore throat.</p>
+      </div>
+      <p class="h-tag h-tag-l">Herbal lozenges <i>✕</i> 01</p>
+      <p class="h-tag h-tag-r">KFZ-01 <span>/ 04</span></p>
+      <h1 class="h-words">
+        <span class="hw hw-l"><span class="hw-a" data-t="Quick">Quick</span><span class="hw-b" data-t="relief">relief</span></span>
+        <span class="hw hw-r"><span class="hw-a" data-t="Sore">Sore</span><span class="hw-b" data-t="throat">throat</span></span>
+      </h1>
+      <p class="h-type" data-t="Peppermint, nilgiri and ajwain in a bright orange Ayurvedic drop that soothes cough and throat irritation."></p>
+      <div class="h-ctas">
+        <a class="btn btn-sm btn-ghost" href="#s2">The story ↓</a>
+        <a class="btn btn-sm" href="#s4">Find Kofeze</a>
+      </div>
+      <div class="scroll-cue"><span></span>Scroll</div>
+    </div>
+  </section>
+
+  <!-- 02 BLISTER -->
+  <section class="sec s2" id="s2" data-h="2.5">
+    <div class="sticky">
+      <div class="s2-copy">
+        <p class="eyebrow"><span class="dot"></span>02 — The strip</p>
+        <h2>Twelve drops of calm, sealed fresh.</h2>
+        <div class="swap">
+          <div class="swap-a">
+            <p class="lede">Every lozenge sits in its own foil pocket, protected from moisture and sunlight until the moment you need it.</p>
+            <ul class="chips"><li>12 lozenges / strip</li><li>Orange flavour</li><li>Pocket-sized</li></ul>
+          </div>
+          <div class="swap-b">
+            <p class="lede">Turn it over: an Ayurvedic formula, printed right on the back.</p>
+            <dl class="spec">
+              <div><dt>Peppermint Satva</dt><dd>4.06 mg</dd></div>
+              <div><dt>Nilgiri Oil</dt><dd>1.10 mg</dd></div>
+              <div><dt>Ajwain Satva</dt><dd>0.10 mg</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 BOTTLE COLLECTION -->
+  <section class="sec s3" id="s3" data-h="2.5">
+    <div class="sticky">
+      <div class="s3-head">
+        <p class="eyebrow"><span class="dot"></span>03 — The collection</p>
+        <h2>Strip after strip, into the jar.</h2>
+      </div>
+      <div class="col col-l">
+        <article class="feat"><h3>Peppermint Satva</h3><p><em>Mentha piperita</em> — the cool, clean lift.</p></article>
+        <article class="feat"><h3>Nilgiri Oil</h3><p><em>Eucalyptus globulus</em> — a classic for the throat.</p></article>
+      </div>
+      <div class="col col-r">
+        <article class="feat"><h3>Ajwain Satva</h3><p><em>Trachyspermum ammi</em> — warm, traditional herb.</p></article>
+        <article class="feat"><h3>Indicated for</h3><p>Cough, bad breath and throat irritation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SHOWCASE -->
+  <section class="sec s4" id="s4" data-h="1.5">
+    <div class="sticky">
+      <div class="s4-copy">
+        <p class="eyebrow"><span class="dot"></span>04 — The Kofeze jar</p>
+        <h2>A whole season of relief, in one jar.</h2>
+        <p class="lede">One to two lozenges, 3 to 4 times a day — or as and when required. Keep the jar on the counter, a strip in your pocket.</p>
+        <div class="ctas">
+          <a class="btn" href="#top">Find a store</a>
+          <a class="btn btn-ghost" href="#s2">See the strip</a>
+        </div>
+        <p class="fine">Ayurvedic medicine. Not to be given to children under 2 years. Store in a cool &amp; dry place.<br>From the house of Saba Group, since 1987.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
