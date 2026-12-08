@@ -102,7 +102,7 @@ function build() {
   const start = sections.map(s => { const v = acc; acc += parseFloat(s.dataset.h) * 100; return v; });
   const END = acc - 100;                                    // max scroll
   const T1 = start[1] - 100, T2 = start[2] - 100, T3 = start[3] - 100;
-  // where each scene has fully settled: hero, strip, strip copy swapped, strip inside the jar, showcase
+  // where each scene has fully settled: hero, strip, strip flipped, strip inside the jar, showcase
   snapUnits = [0, start[1], start[1] + 105, start[2] + 118, END];
 
   // sizes & exact hero center alignment around L.c0
@@ -133,8 +133,6 @@ function build() {
   gsap.set([bottle, lid], { x: L.b.x, y: L.b.y + L.h * 1.05, scale: 1, rotation: 0 });
   gsap.set(bInners, { rotationY: 0 });
   gsap.set(lidImg, { x: 0, y: 0, rotation: 0 });
-  gsap.set('.swap-a', { autoAlpha: 1, y: 0 });
-  gsap.set('.swap-b', { autoAlpha: 0, y: 16 });
   gsap.set(document.body, { backgroundColor: '#fcf2e7' });
   gsap.set('.hero-scene', { opacity: 1 });
   gsap.set('.atmos', { opacity: 1 });
@@ -161,9 +159,7 @@ function build() {
     // gentle 3D hold, then flip to the printed back
     .to(stripTilt, { rotationY: -16, rotationX: 7, ease: 'sine.inOut', duration: 40 }, T1 + 110)
     .to(strip3d, { rotationY: 180, ease: 'power2.inOut', duration: 60 }, T1 + 150)
-    .to('.swap-a', { autoAlpha: 0, y: -16, duration: 20 }, T1 + 158)
-    .to('.s2-refl', { opacity: 0, duration: 30 }, T1 + 150)
-    .to('.swap-b', { autoAlpha: 1, y: 0, duration: 20 }, T1 + 182);
+    .to('.s2-refl', { opacity: 0, duration: 30 }, T1 + 150);
 
   /* T2 — strip travels to the jar, the lid pops, the strip drops in */
   tl.to(strip, { motionPath: { path: cubic(...P[1]) }, scale: L.s3, rotation: -9, ease: 'power1.inOut', duration: 100 }, T2)
@@ -191,12 +187,10 @@ function build() {
 function heroIntro() {
   if (reduce || window.scrollY > innerHeight * 0.25) return;
 
-  const lines = $$('.hero-copy .h1-line');
-  const eyebrow = $('.hero-copy .eyebrow');
-  const details = $$('.hero-copy .lede, .hero-copy .ctas');
+  const title = $('.hero-copy .hero-title img');
+  const details = $$('.hero-copy .lede, .hero-copy .hero-feats li, .hero-copy .ctas');
   gsap.timeline()
-    .from(eyebrow, { autoAlpha: 0, y: 12, duration: 0.45, ease: 'power3.out' }, 0)
-    .from(lines, { yPercent: 112, duration: 0.72, ease: 'power3.out', stagger: 0.08 }, 0.08)
+    .from(title, { autoAlpha: 0, scale: 0.86, rotate: -3, duration: 0.7, ease: 'back.out(1.7)' }, 0)
     .from(details, { autoAlpha: 0, y: 16, duration: 0.5, ease: 'power3.out', stagger: 0.08 }, 0.34);
 }
 
@@ -207,8 +201,7 @@ function reveals() {
       heroIntro();
       return;
     }
-    const items = $$('.eyebrow, h1, h2, .swap-a .lede, .swap-a .chips, .lede:not(.swap-b .lede), .ctas, .feat, .fine', sec)
-      .filter((el, idx, arr) => arr.indexOf(el) === idx && !el.closest('.swap-b'));
+    const items = $$('.eyebrow, h1, h2, .lede, .chips, .ctas, .feat, .fine', sec);
     gsap.set(items, { autoAlpha: 0, y: 30 });
     ScrollTrigger.create({
       trigger: sec, start: 'top 55%',
@@ -279,6 +272,13 @@ function boot() {
   reveals();
   rail();
   snapping();
+  // the footer scrolls in under the showcase: carry the fixed actors (the jar) up with the page
+  // so the jar stays seated on its pedestal instead of hanging below it
+  const footer = $('.site-footer');
+  if (footer) gsap.to('.stage', {
+    y: () => -footer.offsetHeight, ease: 'none',
+    scrollTrigger: { trigger: footer, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+  });
   ScrollTrigger.refresh();
 }
 const imgs = $$('img').filter(i => !i.complete);
